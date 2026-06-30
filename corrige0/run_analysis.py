@@ -1,0 +1,15 @@
+import os
+import pathlib
+import psycopg2
+
+
+DB_URL = os.environ.get("DATABASE_URL", "dbname=megabase0")
+
+
+ANALYSES = pathlib.Path(__file__).resolve().parent / "analyses.sql"
+
+
+connection = psycopg2.connect(DB_URL)
+cursor = connection.cursor()
+cursor.execute(ANALYSES.read_text())
+print(cursor.fetchall())
