@@ -5,7 +5,7 @@ import pathlib
 
 import psycopg2
 
-DB_URL = os.environ.get("DATABASE_URL", "dbname=megabase0")
+DB_URL="postgresql://potato:blob@localhost:5432/megabase0"
 SCHEMA = pathlib.Path(__file__).resolve().parent / "schema.sql"
 
 
