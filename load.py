@@ -5,12 +5,12 @@ import pathlib
 
 import psycopg2
 
-DB_URL="postgresql://potato:blob@localhost:5432/megabase0"
+DATABASE_URL="postgresql://potato:blob@localhost:5432/megabase0"
 SCHEMA = pathlib.Path(__file__).resolve().parent / "schema.sql"
 
 
 def connect():
-    return psycopg2.connect(DB_URL)
+    return psycopg2.connect(DATABASE_URL)
 
 
 def create_schema(cur):
